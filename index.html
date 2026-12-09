@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jouw logo in neon – gratis ontwerp binnen 4 uur</title>
+<meta name="description" content="Upload je logo en ontvang een visualisatie en een vaste prijs. LED-neon logobord voor bedrijven, €249 excl. btw.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script src="config.js"></script>
+<script src="consent.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Alleen voor bedrijven</p>
+    <h1>Jouw logo in neon.<br>Gratis ontwerp binnen 4 uur.</h1>
+    <p class="lead">Upload je logo en ontvang een visualisatie van jouw bord en een vaste prijs.</p>
+    <p class="price"><strong>€249 excl. btw</strong> <span>(€301,29 incl. btw)</span> voor een bord tot 60 × 40 cm</p>
+    <a class="btn" href="#aanvraag">Upload je logo</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap gallery">
+    <h2>Borden die onze productiepartner maakte</h2>
+    <div class="grid">
+      <!-- Replace with real photos from the factory. Keep the caption on every photo. -->
+      <figure><div class="ph">Foto 1</div><figcaption>Voorbeeld gemaakt door onze productiepartner</figcaption></figure>
+      <figure><div class="ph">Foto 2</div><figcaption>Voorbeeld gemaakt door onze productiepartner</figcaption></figure>
+      <figure><div class="ph">Foto 3</div><figcaption>Voorbeeld gemaakt door onze productiepartner</figcaption></figure>
+      <figure><img src="img/visualisatie-voorbeeld.png" alt="Visualisatie van een neon logobord, 60 x 40 cm"><figcaption>Visualisatie – het echte bord kan iets afwijken</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap steps">
+    <h2>Zo werkt het</h2>
+    <ol>
+      <li><strong>Upload je logo</strong> (PNG, JPG, SVG of PDF).</li>
+      <li><strong>Binnen 4 werkuren</strong> ontvang je een visualisatie van jouw bord en een vaste prijs.</li>
+      <li><strong>Akkoord?</strong> Je bevestigt de offerte. Pas daarna wordt je bord gemaakt.</li>
+      <li>Je bord wordt op maat gemaakt en rechtstreeks geleverd door onze productiepartner in China, <strong>uiterlijk op de datum in je offerte</strong> (meestal binnen 3 weken).</li>
+    </ol>
+  </section>
+
+  <section class="wrap box">
+    <h2>Wat je krijgt</h2>
+    <ul>
+      <li>LED-neon in kleur op helder acrylaat, uitgesneden in de vorm van je logo</li>
+      <li>12 V-adapter met EU-stekker, dimmer en ophangset</li>
+      <li>Voor gebruik binnen</li>
+      <li>2 jaar garantie</li>
+    </ul>
+  </section>
+
+  <section id="aanvraag" class="wrap form-wrap">
+    <h2>Vraag je gratis ontwerp aan</h2>
+    <p class="muted">Vrijblijvend. Je ontvangt binnen 4 werkuren een visualisatie en een vaste prijs per e-mail.</p>
+    <form id="lead-form" method="post" enctype="multipart/form-data" novalidate>
+      <div class="row">
+        <label>Bedrijfsnaam*<input name="fi-sender-company" required autocomplete="organization"></label>
+        <label>Je naam*<input name="fi-sender-fullName" required autocomplete="name"></label>
+      </div>
+      <div class="row">
+        <label>E-mail*<input name="fi-sender-email" type="email" required autocomplete="email"></label>
+        <label>Telefoon (optioneel)<input name="fi-text-telefoon" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Je logo* <span class="muted">(PNG, JPG, SVG of PDF, max. 10 MB)</span>
+        <input name="fi-file-logo" type="file" required accept=".png,.jpg,.jpeg,.svg,.pdf,image/png,image/jpeg,image/svg+xml,application/pdf">
+      </label>
+      <div class="row">
+        <label>Formaat
+          <select name="fi-select-formaat">
+            <option>Tot 60 × 40 cm (€249 excl. btw)</option>
+            <option>Groter – graag een prijs</option>
+            <option>Weet ik nog niet</option>
+          </select>
+        </label>
+        <label>Kleurwens<input name="fi-text-kleurwens" placeholder="bijv. roze en blauw"></label>
+      </div>
+      <label>Opmerking (optioneel)<textarea name="fi-text-opmerking" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="fi-checkbox-zakelijk" value="ja" required> <span>Ik vraag dit aan namens een bedrijf.*</span></label>
+      <label class="check"><input type="checkbox" name="fi-checkbox-toestemming" value="ja" required> <span>Ik geef toestemming om mijn gegevens en logo te gebruiken voor het maken van een ontwerp en offerte, zoals beschreven in de <a href="privacy.html" target="_blank">privacyverklaring</a>.*</span></label>
+      <!-- hidden: campaign source, filled from the URL -->
+      <input type="hidden" name="fi-tracking-utmSource"><input type="hidden" name="fi-tracking-utmMedium"><input type="hidden" name="fi-tracking-utmCampaign"><input type="hidden" name="fi-tracking-utmContent"><input type="hidden" name="fi-tracking-fbclid"><input type="hidden" name="fi-tracking-gclid">
+      <input type="hidden" name="fi-text-pagina" value="neon-logo-v1">
+      <!-- honeypot against spam bots -->
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+      <button class="btn" type="submit">Verstuur en ontvang mijn ontwerp</button>
+      <p id="form-msg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Goed om te weten</h2>
+    <details><summary>Waarom geen herroepingsrecht?</summary><p>Elk bord wordt op maat gemaakt naar jouw logo. Daarom geldt geen herroepingsrecht. Je bord wordt pas gemaakt nadat je de offerte hebt bevestigd.</p></details>
+    <details><summary>Waar wordt mijn bord gemaakt?</summary><p>Door onze productiepartner in China. Het bord wordt rechtstreeks naar jou verzonden, inclusief invoerrechten. De uiterste leverdatum staat in je offerte.</p></details>
+    <details><summary>Klopt de visualisatie precies?</summary><p>De visualisatie laat zien hoe je bord eruit komt te zien. Het echte bord kan iets afwijken, bijvoorbeeld in lijndikte en kleurtint. Voor productie krijg je een technische tekening ter goedkeuring.</p></details>
+    <details><summary>Waarom alleen kleuren en geen wit?</summary><p>We maken borden in kleur (onder meer roze, rood, blauw, groen, geel en oranje).</p></details>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span data-s="tradeName"></span> · KvK <span data-s="kvk"></span> · btw <span data-s="btw"></span><br>
+    <span data-s="address"></span> · <span data-s="email"></span></p>
+    <p><a href="privacy.html">Privacyverklaring</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="#" onclick="resetConsent();return false;">Cookie-instellingen</a></p>
+  </div>
+</footer>
+
+<div id="cookie-banner" class="cookie" hidden>
+  <p>We gebruiken cookies van Meta en Google om te meten of onze advertenties werken. Alleen als je dat goedvindt. <a href="privacy.html">Meer informatie</a></p>
+  <div><button id="cookie-no" class="btn ghost">Weigeren</button> <button id="cookie-yes" class="btn">Accepteren</button></div>
+</div>
+
+<script src="form.js"></script>
+</body>
+</html>
