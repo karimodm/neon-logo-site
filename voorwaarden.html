@@ -1,24 +1,44 @@
 <!doctype html>
 <html lang="nl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voorwaarden</title><link rel="stylesheet" href="style.css"><script src="config.js"></script></head>
-<body>
-<div class="doc">
+<title>Voorwaarden</title>
+<meta name="theme-color" content="#121110">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="brand/favicon-C.ico" sizes="32x32">
+<link rel="icon" href="brand/favicon-C.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon-C.png">
+<script src="config.js"></script></head>
+<body class="doc-page">
+<header class="doc-top"><div class="wrap"><a class="brand" href="index.html"><img class="brand-logo" src="brand/wordmark-C.svg" width="390" height="80" alt="neonlogobord"></a></div></header>
+<main class="doc">
 <h1>Voorwaarden</h1>
-<p><em>Concept. TODO: controleren vóór livegang.</em></p>
+<!-- TODO before going live: have these terms checked (they are a draft). -->
 <ol>
   <li><strong>Voor wie.</strong> Ons aanbod is alleen voor bedrijven. Prijzen zijn exclusief btw; de prijs inclusief btw staat erbij.</li>
   <li><strong>Ontwerp en offerte.</strong> Het ontwerp en de offerte zijn gratis en vrijblijvend. De visualisatie laat zien hoe je bord eruit komt te zien; het echte bord kan iets afwijken in lijndikte en kleurtint.</li>
   <li><strong>Bestelling.</strong> Een bestelling komt tot stand als je de offerte bevestigt. Pas daarna wordt je bord gemaakt.</li>
   <li><strong>Productie en levering.</strong> Je bord wordt op maat gemaakt en geleverd door onze productiepartner in China, inclusief invoerrechten. De uiterste leverdatum staat in je offerte. Halen wij die datum niet, dan mag je de bestelling kosteloos annuleren en betalen wij terug wat je al betaalde.</li>
-  <li><strong>Betaling.</strong> Zoals vermeld in de offerte. [TODO: aanbetaling en restbetaling]</li>
+  <li><strong>Betaling.</strong> Zoals vermeld in de offerte.<!-- TODO before going live: add the deposit and final payment terms. --></li>
   <li><strong>Geen herroepingsrecht.</strong> Borden worden gemaakt naar jouw logo en specificaties.</li>
-  <li><strong>Garantie.</strong> 2 jaar op fabricagefouten bij normaal gebruik binnen. Meld een gebrek met foto's via <span data-s="email"></span>.</li>
+  <li><strong>Garantie.</strong> 2 jaar op fabricagefouten bij normaal gebruik binnen. Meld een gebrek met foto's<span data-line hidden> via <a data-mail href="#"><span data-s="email"></span></a></span>.</li>
+  <li><strong>Schade bij levering.</strong> Komt je bord beschadigd aan? Maak foto's van de doos en het bord en meld het binnen 48 uur na ontvangst<span data-line hidden> via <a data-mail href="#"><span data-s="email"></span></a></span>. Dan sturen we een nieuw bord of zorgen we voor herstel.</li>
   <li><strong>Jouw logo.</strong> Je verklaart dat je het logo mag gebruiken.</li>
   <li><strong>Veiligheid.</strong> Gebruik alleen de meegeleverde 12 V-adapter, alleen binnen, en volg de handleiding.</li>
 </ol>
-<p><span data-s="tradeName"></span> · KvK <span data-s="kvk"></span> · <span data-s="address"></span> · <span data-s="email"></span></p>
-<p><a href="index.html">← Terug</a></p>
-</div>
-<script>document.querySelectorAll("[data-s]").forEach(function(e){e.textContent=(window.SITE||{})[e.getAttribute("data-s")]||"";});</script>
+<p class="lines" data-group hidden><span data-line hidden>neonlogobord.nl is een webwinkel van <span data-s="tradeName"></span></span><span data-line hidden>KvK <span data-s="kvk"></span></span><span data-line hidden><span data-s="address"></span></span><span data-line hidden><a data-mail href="#"><span data-s="email"></span></a></span></p>
+<p><a class="back" href="index.html">← Terug naar de pagina</a></p>
+</main>
+<footer class="foot t2">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand"><a class="brand" href="index.html"><img class="brand-logo" src="brand/wordmark-C.svg" width="390" height="80" loading="lazy" decoding="async" alt="neonlogobord"></a></p>
+      <p>LED-neon logoborden op maat voor bedrijven. Gemaakt door onze productiepartner in China.</p>
+    </div>
+    <div></div>
+    <div>
+      <p><a href="index.html">Naar de homepage</a><br><a href="privacy.html">Privacyverklaring</a><br><a href="voorwaarden.html">Voorwaarden</a></p>
+    </div>
+  </div>
+</footer>
+<script src="ui.js"></script>
 </body></html>
