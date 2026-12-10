@@ -38,10 +38,8 @@
   // Page view (real path; the query string lets GoatCounter show the campaign)
   send({ p: location.pathname, t: document.title, r: document.referrer || "", q: location.search || "" });
 
-  var onLanding = !!document.getElementById("lead-form");
-  if (!onLanding) { if (/bedankt/.test(location.pathname)) window.neonEvent("thanks-page"); return; }
-
   document.addEventListener("DOMContentLoaded", function () {
+    if (!document.getElementById("lead-form")) { if (/bedankt/.test(location.pathname)) window.neonEvent("thanks-page"); return; }
     window.neonEvent("lp");
     // engaged: page visible for 10 s
     var shown = 0, t0 = Date.now();
