@@ -13,7 +13,7 @@ window.SITE = {
   formEndpoint: "https://forminit.com/f/g3n0wkmafgm",
   // Cookieless funnel counter for every visitor (analytics.js): GoatCounter /count endpoint.
   // No cookies, no device storage. Empty = off.
-  goatcounterEndpoint: "",
+  goatcounterEndpoint: "https://neonlogobord.goatcounter.com/count",
   // Tracking: loaded ONLY after the visitor accepts cookies (consent.js).
   metaPixelId: "1169539102228155",         // dataset "neonlogobord pixel" (portfolio Neonlogobord), 10 Dec 2026
   googleTagId: "",                         // e.g. "AW-123456789" or "G-XXXXXXX"
