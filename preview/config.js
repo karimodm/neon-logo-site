@@ -22,5 +22,5 @@ window.SITE = {
   priceIncl: 264.99,
   price80Ex: 299,
   price80Incl: 361.79,
-  deliveryText: "uiterlijk op de datum in je offerte (meestal binnen 2-3 weken)",
+  deliveryText: "vanaf half februari 2027, uiterlijk op de datum in je offerte",
 };

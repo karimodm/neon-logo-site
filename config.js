@@ -20,9 +20,9 @@ window.SITE = {
   googleLeadSendTo: "",                    // e.g. "AW-123456789/AbCdEfGh" (conversion label)
   // Offer (for reference: the prices are written out in index.html, the form's
   // formaat options and voorwaarden.html; change them there too).
-  // 60 cm: 219 × 1,21 = 264,99; 80 cm: 299 × 1,21 = 361,79.
-  priceEx: 219,
-  priceIncl: 264.99,
+  // 60 cm: 249 × 1,21 = 301,29; 80 cm: 299 × 1,21 = 361,79.
+  priceEx: 249,
+  priceIncl: 301.29,
   price80Ex: 299,
   price80Incl: 361.79,
   deliveryText: "vanaf half februari 2027, uiterlijk op de datum in je offerte",
