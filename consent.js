@@ -30,7 +30,7 @@
       t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     fbq("init", S.metaPixelId);
-    fbq("track", "PageView");
+    fbq("track", "PageView", { content_category: window.NEON_CELL || "none", content_name: window.NEON_AD || "none" });
   }
 
   function grant() {
@@ -43,8 +43,16 @@
 
   window.trackLead = function () {
     if (localStorage.getItem(KEY) !== "yes") return;
-    if (window.fbq) fbq("track", "Lead");
     if (S.googleLeadSendTo) gtag("event", "conversion", { send_to: S.googleLeadSendTo });
+  };
+
+  // Funnel events to the Meta Pixel (called by analytics.js). Only with consent "yes" and a
+  // loaded pixel; otherwise nothing is sent to Meta. params: content_category = cell, content_name = ad.
+  var PIXEL_MAP = { "prices-seen": ["track", "ViewContent"], "form-start": ["trackCustom", "FormStart"], "form-submit": ["track", "Lead"] };
+  window.neonPixel = function (name, params) {
+    if (localStorage.getItem(KEY) !== "yes" || !window.fbq) return;
+    var e = PIXEL_MAP[name]; if (!e) return;
+    fbq(e[0], e[1], params || {});
   };
 
   function hideBanner() { var b = document.getElementById("cookie-banner"); if (b) b.hidden = true; }

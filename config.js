@@ -11,8 +11,11 @@ window.SITE = {
   // Forminit (Free) form endpoint: POST multipart/form-data with fi-* fields; the
   // submission and the logo file are mailed to the account email. Empty = test mode.
   formEndpoint: "https://forminit.com/f/g3n0wkmafgm",
+  // Cookieless funnel counter for every visitor (analytics.js): GoatCounter /count endpoint.
+  // No cookies, no device storage. Empty = off.
+  goatcounterEndpoint: "",
   // Tracking: loaded ONLY after the visitor accepts cookies (consent.js).
-  metaPixelId: "",                         // e.g. "123456789012345"
+  metaPixelId: "1169539102228155",         // dataset "neonlogobord pixel" (portfolio Neonlogobord), 10 Dec 2026
   googleTagId: "",                         // e.g. "AW-123456789" or "G-XXXXXXX"
   googleLeadSendTo: "",                    // e.g. "AW-123456789/AbCdEfGh" (conversion label)
   // Offer (for reference: the prices are written out in index.html, the form's
@@ -22,5 +25,5 @@ window.SITE = {
   priceIncl: 264.99,
   price80Ex: 299,
   price80Incl: 361.79,
-  deliveryText: "uiterlijk op de datum in je offerte (meestal binnen 2-3 weken)",
+  deliveryText: "vanaf half februari 2027, uiterlijk op de datum in je offerte",
 };

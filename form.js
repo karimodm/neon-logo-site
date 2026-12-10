@@ -23,7 +23,7 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (form.elements._gotcha.value) return;              // bot
-    if (!form.checkValidity()) { say("Vul de verplichte velden (*) in en vink beide vakjes aan.", true); form.reportValidity(); return; }
+    if (!form.checkValidity()) { if (window.neonEvent) window.neonEvent("form-invalid"); say("Vul de verplichte velden (*) in en vink beide vakjes aan.", true); form.reportValidity(); return; }
     var file = form.elements["fi-file-logo"].files[0];
     if (!file || !OK_TYPES.test(file.name)) { say("Kies een logo als PNG, JPG, SVG of PDF.", true); return; }
     if (file.size > MAX) { say("Je logo is groter dan 10 MB. Stuur een kleinere versie.", true); return; }
@@ -38,10 +38,12 @@
     fetch(S.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function () {
+        if (window.neonEvent) window.neonEvent("form-submit");
         if (window.trackLead) window.trackLead();
-        location.href = "bedankt.html";
+        setTimeout(function () { location.href = "bedankt.html"; }, 400);
       })
       .catch(function () {
+        if (window.neonEvent) window.neonEvent("form-fail");
         btn.disabled = false;
         say("Versturen lukte niet. Probeer het opnieuw of mail je logo naar " + (S.email || "ons") + ".", true);
       });
