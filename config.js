@@ -7,7 +7,7 @@ window.SITE = {
   kvk: "42151879",         // fill in: KvK number, 8 digits
   btw: "NL005536350B77",         // fill in: btw-id, e.g. "NL123456789B01"
   address: "Amsterdam",     // fill in: postal address as at the KvK (GPSR), e.g. "Straat 1, 1234 AB Plaats"
-  email: "andreakarimodm+neon@gmail.com",       // fill in: contact address shown and linked on the site, e.g. "info@neonlogobord.nl"
+  email: "info@neonlogobord.nl",       // fill in: contact address shown and linked on the site, e.g. "info@neonlogobord.nl"
   // Forminit (Free) form endpoint: POST multipart/form-data with fi-* fields; the
   // submission and the logo file are mailed to the account email. Empty = test mode.
   formEndpoint: "https://forminit.com/f/g3n0wkmafgm",
