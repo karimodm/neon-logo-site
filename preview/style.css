@@ -272,3 +272,10 @@ label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; acce
 .doc li { margin: 8px 0; }
 .doc .back { display: inline-block; margin-top: 28px; font-weight: 600; }
 .doc .lines { margin-top: 28px; font-size: .92rem; }
+
+/* Gallery with the three AI visualisations (10 Dec 2026: partner photos removed, no permission) */
+.gallery.gallery-ai { grid-template-rows: 460px 420px; grid-template-areas: "s1 s2 s3" "vis vis vis"; }
+.ga-s1 { grid-area: s1; } .ga-s2 { grid-area: s2; } .ga-s3 { grid-area: s3; }
+@media (max-width: 760px) {
+  .gallery.gallery-ai { grid-template-columns: 1fr 1fr; grid-template-rows: 300px 300px 240px; grid-template-areas: "s1 s2" "s3 s3" "vis vis"; }
+}
