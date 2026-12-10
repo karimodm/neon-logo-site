@@ -57,9 +57,16 @@
     // sections seen (half of it on screen)
     var seen = { formaten: "prices-seen", voorbeelden: "examples-seen", werkwijze: "howto-seen", vragen: "faq-seen", aanvraag: "form-seen" };
     if ("IntersectionObserver" in window) {
+      // "seen" = the section fills at least 40% of the screen, or 35% of the section is visible
+      // (tall sections on a phone never reach a fixed share of themselves)
+      var th = []; for (var i = 0; i <= 20; i++) th.push(i / 20);
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { window.neonEvent(seen[e.target.id]); io.unobserve(e.target); } });
-      }, { threshold: 0.35 });
+        es.forEach(function (e) {
+          if (e.isIntersecting && (e.intersectionRatio >= 0.35 || e.intersectionRect.height >= 0.4 * window.innerHeight)) {
+            window.neonEvent(seen[e.target.id]); io.unobserve(e.target);
+          }
+        });
+      }, { threshold: th });
       Object.keys(seen).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     }
     // CTA clicks (links to the form, size buttons)
