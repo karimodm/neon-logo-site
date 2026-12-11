@@ -39,6 +39,7 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function () {
         if (window.neonEvent) window.neonEvent("form-submit");
+        if (window.trackLead) window.trackLead();
         setTimeout(function () { location.href = "bedankt.html"; }, 400);
       })
       .catch(function () {

@@ -11,6 +11,10 @@ window.SITE = {
   // Forminit (Free) form endpoint: POST multipart/form-data with fi-* fields; the
   // submission and the logo file are mailed to the account email. Empty = test mode.
   formEndpoint: "https://forminit.com/f/g3n0wkmafgm",
+  // Tracking: loaded ONLY after the visitor accepts cookies (consent.js).
+  metaPixelId: "",                         // e.g. "123456789012345"
+  googleTagId: "",                         // e.g. "AW-123456789" or "G-XXXXXXX"
+  googleLeadSendTo: "",                    // e.g. "AW-123456789/AbCdEfGh" (conversion label)
   // Offer (for reference: the prices are written out in index.html, the form's
   // formaat options and voorwaarden.html; change them there too).
   // 60 cm: 219 × 1,21 = 264,99; 80 cm: 299 × 1,21 = 361,79.

@@ -38,6 +38,7 @@
     fetch(S.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function () {
+        if (window.trackLead) window.trackLead();
         location.href = "bedankt.html";
       })
       .catch(function () {
