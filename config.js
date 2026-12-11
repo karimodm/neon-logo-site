@@ -14,10 +14,6 @@ window.SITE = {
   // Cookieless funnel counter for every visitor (analytics.js): GoatCounter /count endpoint.
   // No cookies, no device storage. Empty = off.
   goatcounterEndpoint: "https://neonlogobord.goatcounter.com/count",
-  // Tracking: loaded ONLY after the visitor accepts cookies (consent.js).
-  metaPixelId: "1169539102228155",         // dataset "neonlogobord pixel" (portfolio Neonlogobord), 10 Dec 2026
-  googleTagId: "",                         // e.g. "AW-123456789" or "G-XXXXXXX"
-  googleLeadSendTo: "",                    // e.g. "AW-123456789/AbCdEfGh" (conversion label)
   // Offer (for reference: the prices are written out in index.html, the form's
   // formaat options and voorwaarden.html; change them there too).
   // 60 cm: 249 × 1,21 = 301,29; 80 cm: 299 × 1,21 = 361,79.

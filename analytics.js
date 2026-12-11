@@ -4,8 +4,7 @@
 //   stored on or read from the visitor's device: no cookies, no localStorage/sessionStorage,
 //   no fingerprinting. GoatCounter groups hits into a visit from IP + browser string in
 //   memory only (8 h) and stores no IP.
-// - Meta Pixel events: ONLY when the visitor accepted cookies (consent.js decides; the
-//   standing rule for this campaign: no tracking without consent).
+// - No Meta Pixel and no cookie banner (removed 11 Dec 2026): nothing on this site needs consent.
 // Event names carry the ad code from utm_content (d1-x, d2-b, ...), so the funnel can be
 // read per ad and per cell (D1/D2). The scoreboard reads them from the GoatCounter export.
 (function () {
@@ -44,8 +43,6 @@
   window.neonEvent = function (name, repeat) {
     if (!repeat && done[name]) return; done[name] = 1;
     send({ p: name + ":" + AD, t: name, e: "true" });
-    // Meta Pixel (consent-gated inside window.neonPixel)
-    if (window.neonPixel) window.neonPixel(name, { content_category: CELL || "none", content_name: AD });
   };
 
   // Page view (real path; the query string lets GoatCounter show the campaign)
