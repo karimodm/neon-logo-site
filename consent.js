@@ -64,8 +64,10 @@
     if (choice === "no") { hideBanner(); return; }
     if (banner) banner.hidden = false;
     var yes = document.getElementById("cookie-yes"), no = document.getElementById("cookie-no");
-    if (yes) yes.onclick = function () { localStorage.setItem(KEY, "yes"); grant(); hideBanner(); };
-    if (no) no.onclick = function () { localStorage.setItem(KEY, "no"); hideBanner(); };
+    // Cookieless count of the choice (GoatCounter via analytics.js): lets us read the accept rate.
+    function note(n) { try { if (window.neonEvent) window.neonEvent(n); } catch (e) {} }
+    if (yes) yes.onclick = function () { localStorage.setItem(KEY, "yes"); grant(); hideBanner(); note("consent-yes"); };
+    if (no) no.onclick = function () { localStorage.setItem(KEY, "no"); hideBanner(); note("consent-no"); };
   });
 
   window.resetConsent = function () { localStorage.removeItem(KEY); location.reload(); };
