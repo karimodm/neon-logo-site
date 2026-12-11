@@ -18,12 +18,25 @@
   var CELL = m ? m[1].toUpperCase() : "";
   window.NEON_AD = AD; window.NEON_CELL = CELL;
 
+  // GoatCounter rate-limits bursts (HTTP 429), so hits go out one at a time, ~0.35 s apart;
+  // whatever is still queued is sent when the page is hidden or closed.
+  var queue = [], timer = null, GAP = 350;
+  function fire(url) {
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) {}
+    var img = new Image(); img.src = url;
+  }
+  function drain() {
+    if (!queue.length) { timer = null; return; }
+    fire(queue.shift()); timer = setTimeout(drain, GAP);
+  }
+  function flush() { while (queue.length) fire(queue.shift()); }
+  window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
   function send(params) {
     if (!EP) return;
     params.rnd = Math.random().toString(36).slice(2);
-    var url = EP + "?" + new URLSearchParams(params).toString();
-    try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) {}
-    var img = new Image(); img.src = url;
+    queue.push(EP + "?" + new URLSearchParams(params).toString());
+    if (!timer) drain();
   }
 
   var done = {};
