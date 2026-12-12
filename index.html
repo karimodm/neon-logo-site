@@ -28,7 +28,7 @@
       <a href="#werkwijze">Zo werkt het</a>
       <a href="#vragen">Vragen</a>
     </nav>
-    <a class="btn btn-sm" href="#aanvraag">Gratis ontwerp</a>
+    <a class="btn btn-sm" href="#aanvraag" data-cta="top">Gratis ontwerp</a>
   </div>
 </header>
 
@@ -39,12 +39,12 @@
       <div class="hero-copy">
         <p class="eyebrow">LED-neon logoborden · alleen voor bedrijven</p>
         <h1>Je logo in neon.<br><em>Gratis ontwerp</em> binnen 1&nbsp;werkdag.</h1>
-        <p class="lead">Voor je café, salon, kapperszaak, sportschool of winkel. Stuur je logo, en je krijgt een visualisatie van je bord met een vaste prijs. Vrijblijvend.</p>
         <p class="hero-price"><span class="from">vaste prijs</span> <strong>€249</strong> <span class="ex">excl. btw</span> <span class="incl">(€301,29 incl. btw) voor een bord tot 60&nbsp;×&nbsp;40&nbsp;cm</span></p>
         <div class="hero-cta">
-          <a class="btn btn-lg" href="#aanvraag">Vraag je gratis ontwerp aan</a>
+          <a class="btn btn-lg btn-hero" href="#aanvraag" data-cta="hero">Upload je logo, gratis ontwerp</a>
           <a class="link-arrow" href="#formaten">Bekijk formaten en prijzen</a>
         </div>
+        <p class="lead">Voor je café, salon, kapperszaak, sportschool of winkel. Stuur je logo, en je krijgt een visualisatie van je bord met een vaste prijs. Vrijblijvend.</p>
         <ul class="hero-facts">
           <li>Op maat gemaakt door onze productiepartner in China</li>
           <li>Levering vanaf half februari 2027, uiterlijk op de datum in je offerte</li>
@@ -288,7 +288,8 @@
     </div>
   </section>
   <!-- 9. Form -->
-  <section id="aanvraag" class="section t1 form-section">
+  <section id="aanvraag" class="section t1 form-section" aria-label="Gratis ontwerp aanvragen">
+    <div class="sheet-bar"><span class="sheet-title">Gratis ontwerp aanvragen</span><button type="button" class="sheet-close" id="sheet-close">Sluiten <span aria-hidden="true">✕</span></button></div>
     <div class="wrap form-grid">
       <div class="form-intro">
         <p class="eyebrow">Gratis ontwerp</p>
@@ -301,41 +302,82 @@
         </ul>
       </div>
 
+      <div class="form-box">
       <form id="lead-form" class="card-form" method="post" enctype="multipart/form-data" novalidate>
-        <div class="row">
-          <label>Bedrijfsnaam*<input name="fi-sender-company" required autocomplete="organization"></label>
-          <label>Je naam*<input name="fi-sender-fullName" required autocomplete="name"></label>
-        </div>
-        <div class="row">
-          <label>E-mail*<input name="fi-sender-email" type="email" required autocomplete="email"></label>
-          <label>Telefoon (optioneel)<input name="fi-text-telefoon" type="tel" autocomplete="tel"></label>
-        </div>
-        <label>Je logo* <span class="hint">(PNG, JPG, SVG of PDF, max. 10 MB)</span>
-          <input name="fi-file-logo" type="file" required accept=".png,.jpg,.jpeg,.svg,.pdf,image/png,image/jpeg,image/svg+xml,application/pdf">
-        </label>
-        <div class="row">
-          <label>Formaat
-            <select name="fi-select-formaat" id="formaat">
-              <option value="Tot 60 × 40 cm – €249 excl. btw (€301,29 incl.)">Tot 60 × 40 cm – €249 excl. btw (€301,29 incl.)</option>
-              <option value="Tot 80 × 55 cm – €299 excl. btw (€361,79 incl.)">Tot 80 × 55 cm – €299 excl. btw (€361,79 incl.)</option>
-              <option value="Groter of andere vorm – prijs op aanvraag">Groter of andere vorm – prijs op aanvraag</option>
-              <option value="Weet ik nog niet">Weet ik nog niet</option>
-            </select>
+        <p class="form-sum">Vaste prijs <strong>€249 excl. btw</strong> · gratis ontwerp binnen 1 werkdag · vrijblijvend</p>
+
+        <div class="field" id="field-logo">
+          <span class="flabel" id="logo-label">Je logo*</span>
+          <label class="file-btn" id="file-btn">
+            <input name="fi-file-logo" id="logo-file" type="file" class="sr-only" accept="image/*,.svg,.pdf,application/pdf" aria-labelledby="logo-label file-btn-text" aria-describedby="err-logo">
+            <span class="file-btn-text" id="file-btn-text"><span class="file-ico" aria-hidden="true">+</span> Kies je logo <small>foto, afbeelding of PDF</small></span>
           </label>
-          <label>Kleurwens<input name="fi-text-kleurwens" placeholder="bijv. roze en blauw"></label>
+          <div class="file-chosen" id="file-chosen" hidden>
+            <img id="file-thumb" alt="" width="56" height="56" hidden>
+            <span class="file-meta"><span id="file-name"></span><small id="file-size"></small></span>
+            <button type="button" class="file-change" id="file-change">Ander bestand</button>
+          </div>
+          <label class="or-link" for="logo-link">Geen bestand bij de hand? Je website of Instagram</label>
+          <input name="fi-text-link" id="logo-link" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="jouwzaak.nl of @jouwzaak" aria-describedby="err-logo">
+          <p class="err" id="err-logo" hidden></p>
         </div>
-        <label>Opmerking (optioneel)<textarea name="fi-text-opmerking" rows="3" placeholder="bijv. de maat van je muur, of waar het bord komt te hangen"></textarea></label>
-        <label class="check"><input type="checkbox" name="fi-checkbox-zakelijk" value="ja" required> <span>Ik vraag dit aan namens een bedrijf.*</span></label>
-        <label class="check"><input type="checkbox" name="fi-checkbox-toestemming" value="ja" required> <span>Ik geef toestemming om mijn gegevens en logo te gebruiken voor het maken van een ontwerp en offerte, zoals beschreven in de <a href="privacy.html" target="_blank">privacyverklaring</a>.*</span></label>
+
+        <div class="field">
+          <label for="f-company">Bedrijfsnaam*</label>
+          <input name="fi-sender-company" id="f-company" required autocomplete="organization" autocapitalize="words" enterkeyhint="next" aria-describedby="err-company">
+          <p class="err" id="err-company" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail*</label>
+          <input name="fi-sender-email" id="f-email" type="email" inputmode="email" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-describedby="err-email">
+          <p class="err" id="err-email" hidden></p>
+        </div>
+
+        <details class="more" id="more">
+          <summary>Meer details <span>(optioneel)</span></summary>
+          <div class="row">
+            <div class="field"><label for="f-name">Je naam</label><input name="fi-sender-fullName" id="f-name" autocomplete="name" autocapitalize="words" enterkeyhint="next"></div>
+            <div class="field"><label for="f-phone">Telefoon</label><input name="fi-text-telefoon" id="f-phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="formaat">Formaat</label>
+              <select name="fi-select-formaat" id="formaat">
+                <option value="Tot 60 × 40 cm – €249 excl. btw (€301,29 incl.)">Tot 60 × 40 cm – €249 excl. btw (€301,29 incl.)</option>
+                <option value="Tot 80 × 55 cm – €299 excl. btw (€361,79 incl.)">Tot 80 × 55 cm – €299 excl. btw (€361,79 incl.)</option>
+                <option value="Groter of andere vorm – prijs op aanvraag">Groter of andere vorm – prijs op aanvraag</option>
+                <option value="Weet ik nog niet">Weet ik nog niet</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-colour">Kleurwens</label><input name="fi-text-kleurwens" id="f-colour" autocapitalize="none" enterkeyhint="next" placeholder="bijv. roze en blauw"></div>
+          </div>
+          <div class="field"><label for="f-kvk">KvK-nummer</label><input name="fi-text-kvk" id="f-kvk" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]{8}" enterkeyhint="next" placeholder="8 cijfers" aria-describedby="err-kvk"><p class="err" id="err-kvk" hidden></p></div>
+          <div class="field"><label for="f-msg">Opmerking</label><textarea name="fi-text-opmerking" id="f-msg" rows="3" placeholder="bijv. de maat van je muur, of waar het bord komt te hangen"></textarea></div>
+        </details>
+
         <!-- hidden: campaign source, filled from the URL -->
         <input type="hidden" name="fi-tracking-utmSource"><input type="hidden" name="fi-tracking-utmMedium"><input type="hidden" name="fi-tracking-utmCampaign"><input type="hidden" name="fi-tracking-utmContent"><input type="hidden" name="fi-tracking-fbclid"><input type="hidden" name="fi-tracking-gclid">
-        <input type="hidden" name="fi-text-pagina" value="neon-logo-v2">
+        <input type="hidden" name="fi-text-pagina" value="neon-logo-v3">
         <!-- honeypot against spam bots -->
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-lg btn-block" type="submit">Verstuur en ontvang mijn ontwerp</button>
-        <p id="form-msg" class="msg" role="status"></p>
-        <p class="form-legal">* verplicht. We gebruiken je gegevens alleen voor je ontwerp en offerte. Lees de <a href="privacy.html">privacyverklaring</a> en de <a href="voorwaarden.html">voorwaarden</a>.</p>
+        <button class="btn btn-lg btn-block" type="submit" id="submit-btn">Verstuur, ontvang je gratis ontwerp</button>
+        <div class="progress" id="progress" hidden><div class="progress-track"><span id="progress-bar"></span></div><p id="progress-text" role="status" aria-live="polite"></p></div>
+        <p id="form-msg" class="msg" role="alert"></p>
+        <p class="form-legal">Alleen voor bedrijven. We gebruiken je gegevens en logo alleen voor je ontwerp en offerte. Zie de <a href="privacy.html">privacyverklaring</a> en de <a href="voorwaarden.html">voorwaarden</a>.</p>
       </form>
+
+      <div class="form-done" id="form-done" hidden tabindex="-1">
+        <p class="done-mark" aria-hidden="true">✓</p>
+        <h2>Gelukt, je aanvraag is binnen.</h2>
+        <p class="sub">Dit gebeurt er nu:</p>
+        <ol class="done-steps">
+          <li><strong>Binnen 1 werkdag</strong> krijg je per e-mail<span id="done-email"></span> een visualisatie van je bord en een vaste prijs.</li>
+          <li>Je beslist zelf. Het ontwerp is gratis en je zit nergens aan vast.</li>
+          <li>Akkoord? Dan krijg je een factuur; na betaling wordt je bord gemaakt. Levering vanaf half februari 2027, uiterlijk op de datum in je offerte.</li>
+        </ol>
+        <p class="done-note">Vragen? Antwoord gewoon op onze e-mail.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="done-close">Terug naar de pagina</button>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -361,7 +403,7 @@
   <div class="cookie-btns"><button id="cookie-no" class="cookie-btn">Weigeren</button><button id="cookie-yes" class="cookie-btn">Accepteren</button></div>
 </div>
 
-<a class="sticky-cta" href="#aanvraag">Gratis ontwerp aanvragen</a>
+<a class="sticky-cta" href="#aanvraag" data-cta="sticky" aria-hidden="true" tabindex="-1">Upload je logo, gratis ontwerp</a>
 
 <script src="form.js"></script>
 <script src="ui.js"></script>

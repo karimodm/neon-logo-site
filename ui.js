@@ -42,11 +42,33 @@
     });
   });
 
-  // Mobile sticky button: hide it while the form is on screen
+  // Mobile sticky button: shown once the hero button has scrolled out of view, hidden while
+  // the form is on screen. It sits above the cookie bar while the bar is open (--bar-h).
   var form = document.getElementById("aanvraag");
-  if (form && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      document.body.classList.toggle("form-in-view", entries[0].isIntersecting);
+  var heroBtn = document.querySelector(".btn-hero");
+  var sticky = document.querySelector(".sticky-cta");
+  function stickyA11y() {
+    if (!sticky) return;
+    var on = document.body.classList.contains("cta-past") && !document.body.classList.contains("form-in-view");
+    sticky.setAttribute("aria-hidden", on ? "false" : "true"); sticky.tabIndex = on ? 0 : -1;
+  }
+  if ("IntersectionObserver" in window) {
+    if (form) new IntersectionObserver(function (entries) {
+      document.body.classList.toggle("form-in-view", entries[0].isIntersecting); stickyA11y();
     }, { threshold: 0.05 }).observe(form);
+    if (heroBtn) new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      document.body.classList.toggle("cta-past", !e.isIntersecting && e.boundingClientRect.top < 0); stickyA11y();
+    }).observe(heroBtn);
+  }
+  var bar = document.getElementById("cookie-banner");
+  function syncBar() {
+    var h = bar && !bar.hidden ? bar.offsetHeight : 0;
+    document.documentElement.style.setProperty("--bar-h", h + "px");
+  }
+  if (bar) {
+    syncBar();
+    if ("MutationObserver" in window) new MutationObserver(syncBar).observe(bar, { attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("resize", syncBar);
   }
 })();
