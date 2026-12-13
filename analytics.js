@@ -14,8 +14,9 @@
   var q = new URLSearchParams(location.search);
   var uc = (q.get("utm_content") || "").toLowerCase().trim();
   var m = uc.match(/^([dj][0-9])(?:-([a-z]))?(?![a-z0-9])/);
-  var AD = m ? m[0] : (uc ? "other" : "none");
-  var CELL = m ? m[1].toUpperCase() : "";
+  var lf = uc.match(/^lf-[a-z]{2,12}$/);   // 13 Dec: Instant Form ads, thank-you button (lf-nagel, lf-kap)
+  var AD = m ? m[0] : (lf ? lf[0] : (uc ? "other" : "none"));
+  var CELL = m ? m[1].toUpperCase() : (lf ? "LF" : "");
   window.NEON_AD = AD; window.NEON_CELL = CELL;
 
   // GoatCounter rate-limits bursts (HTTP 429), so hits go out one at a time, ~0.35 s apart;
