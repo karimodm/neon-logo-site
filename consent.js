@@ -41,9 +41,12 @@
     loadMeta();
   }
 
-  window.trackLead = function () {
+  // Google Ads conversions, consent-gated (basic Consent Mode v2: no Google tag before "Accepteren").
+  // Primary: every sent request. Secondary: the request carried a logo FILE (not only a link).
+  window.trackLead = function (hadFile) {
     if (localStorage.getItem(KEY) !== "yes") return;
     if (S.googleLeadSendTo) gtag("event", "conversion", { send_to: S.googleLeadSendTo });
+    if (hadFile && S.googleLogoSendTo) gtag("event", "conversion", { send_to: S.googleLogoSendTo });
   };
 
   // Funnel events to the Meta Pixel (called by analytics.js). Only with consent "yes" and a

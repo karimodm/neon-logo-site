@@ -15,8 +15,10 @@
   var uc = (q.get("utm_content") || "").toLowerCase().trim();
   var m = uc.match(/^([dj][0-9])(?:-([a-z]))?(?![a-z0-9])/);
   var lf = uc.match(/^lf-[a-z]{2,12}$/);   // 13 Dec: Instant Form ads, thank-you button (lf-nagel, lf-kap)
-  var AD = m ? m[0] : (lf ? lf[0] : (uc ? "other" : "none"));
-  var CELL = m ? m[1].toUpperCase() : (lf ? "LF" : "");
+  var g = uc.match(/^g-[a-z]{2,12}$/);     // Jan 2027: Google Ads ad groups (g-logo, g-salon, g-tattoo, g-reclame)
+  var b = uc.match(/^brief-\d{2}$/);       // Jan 2027: letters to salons, one code per letter (QR)
+  var AD = m ? m[0] : (lf ? lf[0] : (g ? g[0] : (b ? b[0] : (uc ? "other" : "none"))));
+  var CELL = m ? m[1].toUpperCase() : (lf ? "LF" : (g ? "G" : (b ? "B" : "")));
   window.NEON_AD = AD; window.NEON_CELL = CELL;
 
   // GoatCounter rate-limits bursts (HTTP 429), so hits go out one at a time, ~0.35 s apart;

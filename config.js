@@ -15,9 +15,10 @@ window.SITE = {
   // No cookies, no device storage. Empty = off.
   goatcounterEndpoint: "https://neonlogobord.goatcounter.com/count",
   // Tracking: loaded ONLY after the visitor accepts cookies (consent.js).
-  metaPixelId: "1169539102228155",         // dataset "neonlogobord pixel" (portfolio Neonlogobord), 10 Dec 2026
-  googleTagId: "",                         // e.g. "AW-123456789" or "G-XXXXXXX"
-  googleLeadSendTo: "",                    // e.g. "AW-123456789/AbCdEfGh" (conversion label)
+  metaPixelId: "",                         // Meta off (business restricted 14 Dec 2026; the new portfolio's pixel stays off the site, user 15 Dec)
+  googleTagId: "AW-18636565018",          // Google Ads account 193-332-0493 (16 Dec 2026)
+  googleLeadSendTo: "AW-18636565018/mPs7CLyq2s0dEJrUzbZF", // primary conversion "Aanvraag verstuurd"
+  googleLogoSendTo: "AW-18636565018/K6wGCIKs2s0dEJrUzbZF", // secondary conversion "Logo geüpload" (a file, not a link)
   // Offer (for reference: the prices are written out in index.html, the form's
   // formaat options and voorwaarden.html; change them there too).
   // 60 cm: 249 × 1,21 = 301,29; 80 cm: 299 × 1,21 = 361,79.

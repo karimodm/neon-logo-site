@@ -143,7 +143,7 @@
     function ok() {
       progress(100, "Verstuurd.");
       ev("submit-ok"); ev("form-submit");
-      if (window.trackLead) window.trackLead();
+      if (window.trackLead) window.trackLead(!!f);
       $("done-email").textContent = " (naar " + email.value.trim() + ")";
       form.hidden = true; var d = $("form-done"); d.hidden = false;
       if (section.classList.contains("sheet")) section.scrollTop = 0; else d.scrollIntoView({ block: "start" });
